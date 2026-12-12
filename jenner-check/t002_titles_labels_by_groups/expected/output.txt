@@ -1,0 +1,175 @@
+                                                      Class Report               17:30 Saturday, December 12, 2026     1
+                                                      All Students
+
+                             Obs    Name       Sex    Age    Height    Weight    Birthdate
+
+                               1    Alfred      M      14     69.0      112.5      16370
+                               2    Alice       F      13     56.5       84.0      16756
+                               3    Barbara     F      13     65.3       98.0      16451
+                               4    Carol       F      14     62.8      102.5      16256
+                               5    Henry       M      14     63.5      102.5      16406
+                               6    James       M      12     57.3       83.0      16967
+                               7    Jane        F      12     59.8       84.5      16873
+                               8    Janet       F      15     62.5      112.5      15797
+                               9    Jeffrey     M      13     62.5       84.0      16552
+                              10    John        M      12     59.0       99.5      17036
+                              11    Joyce       F      11     51.3       50.5      17169
+                              12    Judy        F      14     64.3       90.0      16410
+                              13    Louise      F      12     56.3       77.0      17021
+                              14    Mary        F      15     66.5      112.0      15790
+                              15    Philip      M      16     72.0      150.0      15665
+                              16    Robert      M      12     64.8      128.0      16958
+                              17    Ronald      M      15     67.0      133.0      15992
+                              18    Thomas      M      11     57.5       85.0      17243
+                              19    William     M      15     66.5      112.0      16067
+
+
+                                             Report Generated on 01SEP2018
+                                                      Class Report               17:30 Saturday, December 12, 2026     2
+                                                         Age=13
+
+                             Obs    Name       Sex    Age    Height    Weight    Birthdate
+
+                              2     Alice       F      13     56.5       84        16756
+                              3     Barbara     F      13     65.3       98        16451
+                              9     Jeffrey     M      13     62.5       84        16552
+
+
+                                             Report Generated on 01JAN2020
+                                                      Class Report               17:30 Saturday, December 12, 2026     3
+                                                         Age=13
+
+                                                  The MEANS Procedure
+
+ Variable      Label                                   N            Mean        Std Dev         Minimum         Maximum
+ ----------------------------------------------------------------------------------------------------------------------
+ MSRP          Manufacturer Suggested Retail Price   100   25949.8500000   3774.2943320   19750.0000000   32035.0000000
+ MPG_Highway   Highway Miles per Gallon              100      29.4500000      2.3327921      26.0000000      33.0000000
+ ----------------------------------------------------------------------------------------------------------------------
+
+
+                                             Report Generated on 01JAN2020
+                                                      Class Report               17:30 Saturday, December 12, 2026     4
+                                                         Age=13
+
+------------------------------------------------ Region of origin=Asia -------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                                     Vehicle type
+
+                                                                 Cumulative    Cumulative
+                              Type      Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              SUV              2       11.11             2        11.11
+                              Sedan           12       66.67            14        77.78
+                              Sports           3       16.67            17        94.44
+                              Wagon            1        5.56            18       100.00
+
+                                             Report Generated on 01JAN2020
+                                                      Class Report               17:30 Saturday, December 12, 2026     5
+                                                         Age=13
+
+----------------------------------------------- Region of origin=Europe ------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                                     Vehicle type
+
+                                                                 Cumulative    Cumulative
+                              Type      Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              SUV              4       11.76             4        11.76
+                              Sedan           24       70.59            28        82.35
+                              Sports           4       11.76            32        94.12
+                              Wagon            2        5.88            34       100.00
+
+                                             Report Generated on 01JAN2020
+                                                      Class Report               17:30 Saturday, December 12, 2026     6
+                                                         Age=13
+
+------------------------------------------------- Region of origin=USA -------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                                     Vehicle type
+
+                                                                 Cumulative    Cumulative
+                              Type      Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              SUV              6       12.50             6        12.50
+                              Sedan           30       62.50            36        75.00
+                              Sports           5       10.42            41        85.42
+                              Truck            2        4.17            43        89.58
+                              Wagon            5       10.42            48       100.00
+
+                                             Report Generated on 01JAN2020
+                                                      Class Report               17:30 Saturday, December 12, 2026     7
+                                                         Age=13
+
+                                                                                                                 Storm
+ Obs  Season  Name                                                         MaxWindMPH   MinPressure  StartDate  Length
+
+   1   2017   ALFRED                                                               50           994  16FEB2017     6
+   2   2017   DAHLIA                                                               60           985  24NOV2017    11
+   3   2016   LIONROCK                                                            104           940  17AUG2016    13
+   4   2015   FUNDI                                                                63           978  05FEB2015     6
+   5   2015   KILO                                                                 92           950  02SEP2015    11
+   6   2014   GUITO                                                                69           980  17FEB2014     7
+   7   2014   SIMON                                                               132           946  30SEP2014     9
+   8   2013   DALILA                                                               81           984  28JUN2013    10
+   9   2013   HAIYAN                                                              144           895  03NOV2013     8
+  10   2012   HELENE                                                               46          1004  09AUG2012    10
+  11   2011   ZAKA                                                                 58           985  05FEB2011     3
+  12   2011   HILARY                                                              144           942  21SEP2011    12
+  13   2010   DARBY                                                               121           959  20JUN2010     9
+  14   2009   CHARLOTTE                                                            52           986  10JAN2009     2
+  15   2009   KEVIN                                                                52          1000  27AUG2009    10
+  16   2008   PANCHO                                                              109           934  23MAR2008     7
+  17   2008   ODILE                                                                58           997  08OCT2008     5
+  18   2007   FOUR                                                                 35          1006  09JUL2007     2
+  19   2006   URMIL                                                                69           975  13JAN2006     2
+  20   2006   LANE                                                                127           952  13SEP2006     4
+  21   2005   SHEILA                                                               46           990  20APR2005     3
+  22   2005   OTIS                                                                104           970  28SEP2005     7
+  23   2004   CELIA                                                                86           981  19JUL2004     7
+  24   2003   EBULA                                                                72           972  07JAN2003     8
+  25   2003   JIMENA                                                              104           970  28AUG2003     8
+  26   2002   NOGURI                                                               69           975  04JUN2002     7
+  27   2001   TERRI                                                                69           975  28JAN2001     3
+  28   2001   HUMBERTO                                                            104           970  21SEP2001     6
+  29   2000   DAMREY                                                              104           930  04MAY2000    12
+  30   2000   PAUL                                                                 46          1003  25OCT2000     4
+  31   1999   VIRGIL                                                               58           994  23AUG1999     6
+  32   1998   GEMMA                                                                52           985  06APR1998    10
+  33   1997   DANIELLA                                                            115           915  24NOV1996    17
+  34   1997   WINNIE(-)1                                                          115           915  06AUG1997    19
+  35   1996   BETI                                                                104           935  21MAR1996    12
+  36   1996   MARCO                                                                75           983  13NOV1996    13
+  37   1995   MARK                                                                 75           985  29AUG1995     4
+  38   1994   VIVIENNE                                                             98           955  06APR1994     6
+  39   1994   ROSA                                                                104           974  08OCT1994     7
+  40   1993   PERCY                                                                69           975  27JUL1993     5
+  41   1992   MARK                                                                 63           980  07JAN1992     3
+  42   1992   SIBYL                                                                98           940  04SEP1992    14
+  43   1991   LISA                                                                 69           972  07MAY1991    12
+  44   1990   ROSITA                                                               52           988  04JAN1990    13
+  45   1990   KENNA                                                                86           980  21AUG1990     9
+  46   1989   IVY                                                                  86           960  23FEB1989     8
+  47   1989   SARAH(-)1                                                            92           950  05SEP1989     9
+  48   1988   FABIO                                                               138           943  28JUL1988    12
+  49   1987   DAMIEN                                                               58           980  30JAN1987    10
+  50   1987   JUNE                                                                 52           992  28SEP1987     4
+  51   1986   PEGGY                                                               127           900  30JUN1986    12
+  52   1985   ODETTE                                                              115           930  16JAN1985     5
+  53   1985   RUBY                                                                 63           985  26AUG1985     9
+  54   1984   CHLOE                                                               104           955  25FEB1984     7
+  55   1984   NINA                                                                 52           992  27SEP1984     5
+  56   1983   VERA                                                                 86           965  10JUL1983     9
+  57   1982   ABIGAIL                                                              81           965  22JAN1982    16
+  58   1982   CHRIS                                                                63           994  09SEP1982     3
+  59   1981   GERALD(-)1                                                           69           980  15APR1981     8
+  60   1981   IRMA                                                                127           905  18NOV1981     9
+
+
+                                             Report Generated on 01JAN2020

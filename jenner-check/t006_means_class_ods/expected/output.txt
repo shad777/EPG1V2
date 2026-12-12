@@ -1,0 +1,18 @@
+                                                Wind Statistics by Basin         17:30 Saturday, December 12, 2026     1
+
+                                            Analysis Variable : MaxWindMPH
+
+                                     N
+                 BasinName         Obs         Minimum            Mean          Median         Maximum
+                 -------------------------------------------------------------------------------------
+                 East Pacific       15              35              95             104             144
+
+                 North Atlantic      4              46              72              69             104
+
+                 South Indian       13              50              75              69             115
+
+                 South Pacific      10              46              74              69             115
+
+                 West Pacific       18              52              89              89             144
+                 -------------------------------------------------------------------------------------
+

@@ -1,0 +1,153 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* course tables from data/pg1v2.sas (sampled rows), created in the session work folder */
+5          libname pg1 ".";
+NOTE: Library PG1 assigned path=..
+6
+7          /* course table PG1.STORM_SUMMARY, sampled rows from data/pg1v2.sas */
+8          DATA PG1.STORM_SUMMARY;
+9             attrib Season
+10               length=8;
+11            attrib Name
+12               length=$57;
+13            attrib Basin
+14               length=$2;
+15            attrib Type
+16               length=$2;
+17            attrib MaxWindMPH
+18               length=8;
+19            attrib MinPressure
+20               length=8;
+21            attrib StartDate
+22               length=8
+23               format=DATE9. ;
+24            attrib EndDate
+25               length=8
+26               format=DATE9. ;
+27            attrib Hem_NS
+28               length=$1;
+29            attrib Hem_EW
+30               length=$1;
+31            attrib Lat
+32               length=8;
+33            attrib Lon
+34               length=8;
+35         INFILE DATALINES DSD;
+36         INPUT
+37            Season
+38            Name
+39            Basin
+40            Type
+41            MaxWindMPH
+42            MinPressure
+43            StartDate
+44            EndDate
+45            Hem_NS
+46            Hem_EW
+47            Lat
+48            Lon
+49            ;
+50         datalines4;
+111        ;;;;
+112        RUN;
+
+NOTE: The data set PG1.STORM_SUMMARY has 60 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+113
+114
+115        ***********************************************************;
+116        *  Filtering Rows Using Macro Variables                   *;
+117        ***********************************************************;
+118        *  Syntax and Example                                     *;
+119        *                                                         *;
+120        *    %LET macrovar=value;                                 *;
+121        *                                                         *;
+122        *    Usage:                                               *;
+123        *    WHERE numvar=&macrovar;                              *;
+124        *    WHERE charvar="&macrovar";                           *;
+125        *    WHERE datevar="&macrovar"d;                          *;
+126        ***********************************************************;
+127
+128        %let CarType=Wagon;
+129
+130        proc print data=sashelp.cars;
+131        	where Type="&CarType";
+132        	var Type Make Model MSRP;
+133        run;
+NOTE: SASHELP.CARS is a stand-in: its values are generated, not the documented 2004 model-year data.
+
+NOTE: There were 30 observations read from the data set SASHELP.CARS.
+      WHERE Type='Wagon';
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+134
+135        proc means data=sashelp.cars;
+136        	where Type="&CarType";
+137        	var MSRP MPG_Highway;
+138        run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+139
+140        proc freq data=sashelp.cars;
+141            where Type="&CarType";
+142        	tables Origin Make;
+143        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+144
+145        ***********************************************************;
+146        *  Demo                                                   *;
+147        *    1) Highlight the demo program and run the selected   *;
+148        *       code.                                             *;
+149        *    2) Write three %LET statements to create macro       *;
+150        *       variables named WindSpeed, BasinCode, and Date.   *;
+151        *       Set the initial values of the variables to match  *;
+152        *       the WHERE statement.                              *;
+153        *    3) Modify the WHERE statement to reference the macro *;
+154        *       variables. Highlight the demo program and run the *;
+155        *       selected code. Verify that the same results are   *;
+156        *       produced.                                         *;
+157        *    4) Change the values of the macro variables to       *;
+158        *       values that you select. Possible values for Basin *;
+159        *       include NA, WP, SP, WP, NI, and SI. Highlight the *;
+160        *       demo program and run the selected code.           *;
+161        ***********************************************************;
+162
+163        proc print data=pg1.storm_summary;
+164        	where MaxWindMPH>=156 and Basin="NA" and StartDate>="01JAN2000"d;
+165        	var Basin Name StartDate EndDate MaxWindMPH;
+166        run;
+NOTE: No observations were selected from data set PG1.STORM_SUMMARY.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+167
+168        proc means data=pg1.storm_summary;
+169        	where MaxWindMPH>=156 and Basin="NA" and StartDate>="01JAN2000"d;
+170        	var MaxWindMPH MinPressure;
+171        run;
+NOTE: No observations were selected from data set PG1.STORM_SUMMARY.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+172
+173

@@ -1,0 +1,152 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* course tables from data/pg1v2.sas (sampled rows), created in the session work folder */
+5          libname pg1 ".";
+NOTE: Library PG1 assigned path=..
+6
+7          /* course table PG1.STORM_FINAL, sampled rows from data/pg1v2.sas */
+8          DATA PG1.STORM_FINAL;
+9             attrib Season
+10               length=8
+11               format=BEST4.
+12               informat=BEST4. ;
+13            attrib Name
+14               length=$57
+15               format=$CHAR57.
+16               informat=$CHAR57. ;
+17            attrib Basin
+18               length=$2
+19               format=$CHAR2.
+20               informat=$CHAR2. ;
+21            attrib BasinName
+22               length=$14;
+23            attrib OceanCode
+24               length=$2;
+25            attrib Ocean
+26               length=$8;
+27            attrib StormType
+28               length=$13;
+29            attrib MaxWindMPH
+30               length=8
+31               format=BEST12.
+32               informat=BEST12. ;
+33            attrib MaxWindKM
+34               length=8
+35               format=3. ;
+36            attrib MinPressure
+37               length=8
+38               format=BEST12.
+39               informat=BEST12. ;
+40            attrib StartDate
+41               length=8
+42               format=DATE9.;
+43            attrib EndDate
+44               length=8
+45               format=DATE9. ;
+46            attrib StormLength
+47               length=8;
+48            attrib Lat
+49               length=8;
+50            attrib Lon
+51               length=8;
+52         INFILE DATALINES DSD;
+53         INPUT
+54            Season
+55            Name
+56            Basin
+57            BasinName
+58            OceanCode
+59            Ocean
+60            StormType
+61            MaxWindMPH
+62            MaxWindKM
+63            MinPressure
+64            StartDate
+65            EndDate
+66            StormLength
+67            Lat
+68            Lon
+69            ;
+70         datalines4;
+131        ;;;;
+132        RUN;
+
+NOTE: The data set PG1.STORM_FINAL has 60 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+133
+134
+135        ***********************************************************;
+136        *  Creating Frequency Reports and Graphs                  *;
+137        ***********************************************************;
+138        *  Syntax and Example                                     *;
+139        *                                                         *;
+140        *    ODS GRAPHICS ON;                                     *;
+141        *    PROC FREQ DATA=input-table <proc-options>;           *;
+142        *        TABLES col-name(s) / options;                    *;
+143        *    RUN;                                                 *;
+144        *                                                         *;
+145        *    PROC FREQ statement options:                         *;
+146        *        ORDER=FREQ|FORMATTED|DATA                        *;
+147        *        NLEVELS                                          *;
+148        *    TABLES statement options:                            *;
+149        *        NOCUM                                            *;
+150        *        NOPERCENT                                        *;
+151        *        PLOTS=FREQPLOT                                   *;
+152        *           (must turn on ODS Graphics)                   *;
+153        *        OUT=output-table                                 *;
+154        ***********************************************************;
+155
+156        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+157
+158        proc freq data=sashelp.heart order=freq nlevels;
+159        	tables Chol_Status / nocum plots=freqplot(orient=horizontal scale=freq);
+160        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+161
+162        ***********************************************************;
+163        *  Demo                                                   *;
+164        *    1) Highlight the PROC FREQ step and run the selected *;
+165        *       code. Examine the default results.                *;
+166        *    2) In the PROC FREQ statement, add the ORDER=FREQ    *;
+167        *       option to sort results by descending frequency.   *;
+168        *       Add the NLEVELS option to include a table with    *;
+169        *       the number of distinct values.                    *;
+170        *    3) Add the NOCUM option in the TABLES statement to   *;
+171        *       suppress the cumulative columns.                  *;
+172        *    4) Change Season to StartDate in the TABLES          *;
+173        *       statement. Add a FORMAT statement to display      *;
+174        *       StartDate as the month name (MONNAME.).           *;
+175        *    5) Add the ODS GRAPHICS ON statement before PROC     *;
+176        *       FREQ. Use the PLOTS=FREQPLOT option in the TABLES *;
+177        *       statement to create a bar chart. Add the chart    *;
+178        *       options ORIENT=HORIZONTAL and SCALE=PERCENT.      *;
+179        *    6) Add the title Frequency Report for Basin and      *;
+180        *       Storm Month. Turn off the procedure title with    *;
+181        *       the ODS NOPROCTITLE statement. Add a LABEL        *;
+182        *       statement to display BasinName as Basin and       *;
+183        *       StartDate as Storm Month. Clear the titles and    *;
+184        *       turn the procedure titles back on.                *;
+185        ***********************************************************;
+186
+187        proc freq data=pg1.storm_final;
+188        	tables BasinName Season;
+189        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+190
+191
+192

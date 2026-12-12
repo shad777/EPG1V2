@@ -1,0 +1,7 @@
+{
+  "bundle": "t007_cars_update_means_print",
+  "source_file": "activities/p105a03.sas",
+  "source_blob_sha": "fc665ac53ecc06e0ccfa2f46fc1f1237300f40ba",
+  "source_commit": "31200bb98331882311f104f58c0c02145d4c9e5b",
+  "notes": "script.sas is a byte-identical copy of the source; autoexec.sas caps rows and, where the script reads the course PG1 library, creates the needed tables from sampled rows of data/pg1v2.sas"
+}

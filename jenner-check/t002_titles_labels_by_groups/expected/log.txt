@@ -1,0 +1,231 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* course tables from data/pg1v2.sas (sampled rows), created in the session work folder */
+5          libname pg1 ".";
+NOTE: Library PG1 assigned path=..
+6
+7          /* course table PG1.CLASS_BIRTHDATE, sampled rows from data/pg1v2.sas */
+8          data PG1.CLASS_BIRTHDATE;
+9             attrib Name length=$8;
+10            attrib Sex length=$1;
+11            attrib Age length=8;
+12            attrib Height length=8;
+13            attrib Weight length=8;
+14            attrib Birthdate length=8;
+15
+16            infile datalines dsd;
+17            input
+18               Name
+19               Sex
+20               Age
+21               Height
+22               Weight
+23               Birthdate
+24            ;
+25         datalines4;
+45         ;;;;
+46         run;
+
+NOTE: The data set PG1.CLASS_BIRTHDATE has 19 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47
+48         /* course table PG1.STORM_FINAL, sampled rows from data/pg1v2.sas */
+49         DATA PG1.STORM_FINAL;
+50            attrib Season
+51               length=8
+52               format=BEST4.
+53               informat=BEST4. ;
+54            attrib Name
+55               length=$57
+56               format=$CHAR57.
+57               informat=$CHAR57. ;
+58            attrib Basin
+59               length=$2
+60               format=$CHAR2.
+61               informat=$CHAR2. ;
+62            attrib BasinName
+63               length=$14;
+64            attrib OceanCode
+65               length=$2;
+66            attrib Ocean
+67               length=$8;
+68            attrib StormType
+69               length=$13;
+70            attrib MaxWindMPH
+71               length=8
+72               format=BEST12.
+73               informat=BEST12. ;
+74            attrib MaxWindKM
+75               length=8
+76               format=3. ;
+77            attrib MinPressure
+78               length=8
+79               format=BEST12.
+80               informat=BEST12. ;
+81            attrib StartDate
+82               length=8
+83               format=DATE9.;
+84            attrib EndDate
+85               length=8
+86               format=DATE9. ;
+87            attrib StormLength
+88               length=8;
+89            attrib Lat
+90               length=8;
+91            attrib Lon
+92               length=8;
+93         INFILE DATALINES DSD;
+94         INPUT
+95            Season
+96            Name
+97            Basin
+98            BasinName
+99            OceanCode
+100           Ocean
+101           StormType
+102           MaxWindMPH
+103           MaxWindKM
+104           MinPressure
+105           StartDate
+106           EndDate
+107           StormLength
+108           Lat
+109           Lon
+110           ;
+111        datalines4;
+172        ;;;;
+173        RUN;
+
+NOTE: The data set PG1.STORM_FINAL has 60 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+174
+175
+176        ***********************************************************;
+177        *  Enhancing Reports                                      *;
+178        ***********************************************************;
+179        *  Syntax and Example                                     *;
+180        *                                                         *;
+181        *    TITLEn "title-text";                                 *;
+182        *    FOOTNOTEn "footnote-text";                           *;
+183        *		                                                  *;
+184        *    LABEL col-name="label-text"                          *;
+185        *          col-name="label-text";                         *;
+186        *                                                         *;
+187        *    Grouped Reports (sort first):                        *;
+188        *    PROC procedure-name;                                 *;
+189        *        BY col-name;                                     *;
+190        *    RUN;                                                 *;
+191        ***********************************************************;
+192
+193        *Titles and Footnotes;
+194        title1 "Class Report";
+195        title2 "All Students";
+196        footnote1 "Report Generated on 01SEP2018";
+197
+198        proc print data=pg1.class_birthdate;
+199        run;
+
+NOTE: There were 19 observations read from the data set PG1.CLASS_BIRTHDATE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+200
+201        *Using macro variables;
+202        %let age=13;
+203
+204        title1 "Class Report";
+205        title2 "Age=&age";
+206        footnote1 "Report Generated on %sysfunc(today(),date9.)";
+207
+208        proc print data=pg1.class_birthdate;
+209        	where age=&age;
+210        run;
+
+NOTE: There were 3 observations read from the data set PG1.CLASS_BIRTHDATE.
+      WHERE age=13;
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+211
+212        *Labels;
+213        proc means data=sashelp.cars;
+214        	where type="Sedan";
+215        	var MSRP MPG_Highway;
+216        	label MSRP="Manufacturer Suggested Retail Price"
+217                  MPG_Highway="Highway Miles per Gallon";
+218        run;
+NOTE: SASHELP.CARS is a stand-in: its values are generated, not the documented 2004 model-year data.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+219
+220        *Grouped Report;
+221        proc sort data=sashelp.cars out=cars_sort;
+222        	by Origin;
+223        run;
+NOTE: There were 100 observations read from the data set SASHELP.CARS.
+NOTE: The data set WORK.CARS_SORT has 100 observations and 15 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+224
+225        proc freq data=cars_sort;
+226        	by Origin;
+227        	tables Type;
+228        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+229
+230        ***********************************************************;
+231        *  Demo                                                   *;
+232        *    1) Add a PROC SORT step before PROC PRINT to sort    *;
+233        *       PG1.STORM_FINAL by BasinName and descending       *;
+234        *       MaxWindMPH. Create a temporary table named        *;
+235        *       STORM_SORT. Filter the rows to include only       *;
+236        *       MaxWindMPH>156.                                   *;
+237        *    2) Modify the PROC PRINT step to read the STORM_SORT *;
+238        *       table and group the report by BasinName.          *;
+239        *    3) Add the following title: Category 5 Storms. Clear *;
+240        *       the title for future results.                     *;
+241        *    4) Add labels for the following columns and ensure   *;
+242        *       that PROC PRINT displays the labels:              *;
+243        *       MaxWindMPH => Max Wind (MPH)                      *;
+244        *       MinPressure => Min Pressure                       *;
+245        *       StartDate => Start Date                           *;
+246        *       StormLength => Length of Storm (days)             *;
+247        *    5) Add the NOOBS option in the PROC PRINT statement  *;
+248        *       to suppress the OBS column. Highlight the demo    *;
+249        *       program and run the selected code.                *;
+250        ***********************************************************;
+251
+252        proc print data=pg1.storm_final;
+253        	var Season Name MaxWindMPH MinPressure StartDate StormLength;
+254        run;
+
+NOTE: There were 60 observations read from the data set PG1.STORM_FINAL.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

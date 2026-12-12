@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_freq_nlevels_plots",
+  "source_file": "demos/p105d02.sas",
+  "source_blob_sha": "a0fcb312eccfe9251691960494d2e3a8b389cc4a",
+  "source_commit": "31200bb98331882311f104f58c0c02145d4c9e5b",
+  "notes": "script.sas is a byte-identical copy of the source; autoexec.sas caps rows and, where the script reads the course PG1 library, creates the needed tables from sampled rows of data/pg1v2.sas"
+}

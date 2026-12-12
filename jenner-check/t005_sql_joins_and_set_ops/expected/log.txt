@@ -1,0 +1,163 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* course tables from data/pg1v2.sas (sampled rows), created in the session work folder */
+5          libname pg1 ".";
+NOTE: Library PG1 assigned path=..
+6
+7          /* course table PG1.CLASS_TEACHERS, sampled rows from data/pg1v2.sas */
+8          data PG1.CLASS_TEACHERS;
+9             attrib Name length=$8;
+10            attrib Grade length=8;
+11            attrib Teacher length=$12;
+12
+13            infile datalines dsd;
+14            input
+15               Name
+16               Grade
+17               Teacher
+18            ;
+19         datalines4;
+39         ;;;;
+40         run;
+
+NOTE: The data set PG1.CLASS_TEACHERS has 19 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41
+42         /* course table PG1.CLASS_UPDATE, sampled rows from data/pg1v2.sas */
+43         data PG1.CLASS_UPDATE;
+44            attrib Name length=$8;
+45            attrib Sex length=$1;
+46            attrib Age length=8;
+47            attrib Height length=8;
+48            attrib Weight length=8;
+49
+50            infile datalines dsd;
+51            input
+52               Name
+53               Sex
+54               Age
+55               Height
+56               Weight
+57            ;
+58         datalines4;
+78         ;;;;
+79         run;
+
+NOTE: The data set PG1.CLASS_UPDATE has 19 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+80
+81         /* course table PG1.STORM_SUMMARY, sampled rows from data/pg1v2.sas */
+82         DATA PG1.STORM_SUMMARY;
+83            attrib Season
+84               length=8;
+85            attrib Name
+86               length=$57;
+87            attrib Basin
+88               length=$2;
+89            attrib Type
+90               length=$2;
+91            attrib MaxWindMPH
+92               length=8;
+93            attrib MinPressure
+94               length=8;
+95            attrib StartDate
+96               length=8
+97               format=DATE9. ;
+98            attrib EndDate
+99               length=8
+100              format=DATE9. ;
+101           attrib Hem_NS
+102              length=$1;
+103           attrib Hem_EW
+104              length=$1;
+105           attrib Lat
+106              length=8;
+107           attrib Lon
+108              length=8;
+109        INFILE DATALINES DSD;
+110        INPUT
+111           Season
+112           Name
+113           Basin
+114           Type
+115           MaxWindMPH
+116           MinPressure
+117           StartDate
+118           EndDate
+119           Hem_NS
+120           Hem_EW
+121           Lat
+122           Lon
+123           ;
+124        datalines4;
+185        ;;;;
+186        RUN;
+
+NOTE: The data set PG1.STORM_SUMMARY has 60 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+187
+188
+189        ***********************************************************;
+190        *  Joining Tables with PROC SQL                           *;
+191        ***********************************************************;
+192        *  Syntax and Example                                     *;
+193        *                                                         *;
+194        *    PROC SQL;                                            *;
+195        *        SELECT col-name, col-name                        *;
+196        *        FROM input-table1 INNER JOIN input-table2        *;
+197        *        ON table1.col-name=table2.col-name;              *;
+198        *    QUIT;                                                *;
+199        ***********************************************************;
+200
+201        proc sql;
+202        select class_update.Name, Grade, Age, Teacher
+203            from pg1.class_update inner join pg1.class_teachers
+204            on class_update.Name=class_teachers.Name;
+205        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+206
+207        ***********************************************************;
+208        *  Demo                                                   *;
+209        *    1) Open PG1.STORM_SUMMARY and PG1.STORM_BASINCODES   *;
+210        *       and compare the columns. Identify the matching    *;
+211        *       column.                                           *;
+212        *    2) Add PG1.STORM_BASINCODES to the FROM clause to    *;
+213        *       perform an inner join on Basin. Remember to       *;
+214        *       qualify the columns as table-name.col-name in the *;
+215        *       ON expression.                                    *;
+216        *    3) Add the BasinName column to the query after       *;
+217        *       Basin. Highlight the step, run the selected code, *;
+218        *       and examine the log. Why does the program fail?   *;
+219        *    4) Modify the query to qualify the Basin column in   *;
+220        *       the SELECT clause. Highlight the step and run the *;
+221        *       selected code.                                    *;
+222        ***********************************************************;
+223
+224        proc sql;
+225        select Season, Name, Basin, MaxWindMPH
+226            from pg1.storm_summary
+227            order by Season desc, Name;
+228        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,138 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* course tables from data/pg1v2.sas (sampled rows), created in the session work folder */
+5          libname pg1 ".";
+NOTE: Library PG1 assigned path=..
+6
+7          /* course table PG1.STORM_FINAL, sampled rows from data/pg1v2.sas */
+8          DATA PG1.STORM_FINAL;
+9             attrib Season
+10               length=8
+11               format=BEST4.
+12               informat=BEST4. ;
+13            attrib Name
+14               length=$57
+15               format=$CHAR57.
+16               informat=$CHAR57. ;
+17            attrib Basin
+18               length=$2
+19               format=$CHAR2.
+20               informat=$CHAR2. ;
+21            attrib BasinName
+22               length=$14;
+23            attrib OceanCode
+24               length=$2;
+25            attrib Ocean
+26               length=$8;
+27            attrib StormType
+28               length=$13;
+29            attrib MaxWindMPH
+30               length=8
+31               format=BEST12.
+32               informat=BEST12. ;
+33            attrib MaxWindKM
+34               length=8
+35               format=3. ;
+36            attrib MinPressure
+37               length=8
+38               format=BEST12.
+39               informat=BEST12. ;
+40            attrib StartDate
+41               length=8
+42               format=DATE9.;
+43            attrib EndDate
+44               length=8
+45               format=DATE9. ;
+46            attrib StormLength
+47               length=8;
+48            attrib Lat
+49               length=8;
+50            attrib Lon
+51               length=8;
+52         INFILE DATALINES DSD;
+53         INPUT
+54            Season
+55            Name
+56            Basin
+57            BasinName
+58            OceanCode
+59            Ocean
+60            StormType
+61            MaxWindMPH
+62            MaxWindKM
+63            MinPressure
+64            StartDate
+65            EndDate
+66            StormLength
+67            Lat
+68            Lon
+69            ;
+70         datalines4;
+131        ;;;;
+132        RUN;
+
+NOTE: The data set PG1.STORM_FINAL has 60 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+133
+134
+135        ***********************************************************;
+136        *  Creating Summary Statistics Reports                    *;
+137        ***********************************************************;
+138        *  Syntax and Example                                     *;
+139        *                                                         *;
+140        *    PROC MEANS DATA=input-table stat-list;               *;
+141        *        VAR col-name (s);                                *;
+142        *        CLASS col-name (s);                              *;
+143        *        WAYS n;                                          *;
+144        *    RUN;                                                 *;
+145        ***********************************************************;
+146
+147        proc means data=sashelp.heart mean median std maxdec=1;
+148        	var Height Weight Cholesterol;
+149        	class Chol_Status BP_Status;
+150        	ways 1;
+151        run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+152
+153        ***********************************************************;
+154        *  Demo (Highlight the PROC MEANS step and run the        *;
+155        *        selected code after each step.)                  *;
+156        *    1) Run the step and examine the starting report.     *;
+157        *    2) List the following statistics in the PROC MEANS   *;
+158        *       statement: MEAN, MEDIAN, MIN, and MAX. Add the    *;
+159        *       MAXDEC=0 option to round statistics to the        *;
+160        *       nearest integer.                                  *;
+161        *    3) The CLASS statement can be used to calculate      *;
+162        *       statistics for groups. Add a CLASS statement and  *;
+163        *       list the BasinName column.                        *;
+164        *    4) Add StormType as an additional column in the      *;
+165        *       CLASS statement. Run the program and notice that  *;
+166        *       one report is created with statistics that are    *;
+167        *       calculated for the combination of BasinName and   *;
+168        *       StormType values.                                 *;
+169        *    5) The WAYS statement can be used to indicate the    *;
+170        *       combinations of class columns to use for creating *;
+171        *       the report. Add the WAYS statement and provide a  *;
+172        *       value of 1.                                       *;
+173        *    6) Change the WAYS statement to list 0, 1, and 2.    *;
+174        ***********************************************************;
+175
+176        proc means data=pg1.storm_final;
+177        	var MaxWindMPH;
+178        run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+179

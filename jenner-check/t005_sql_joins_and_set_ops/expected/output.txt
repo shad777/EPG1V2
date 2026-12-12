@@ -1,0 +1,86 @@
+                                                   The Jenner System             17:30 Saturday, December 12, 2026     1
+
+Name         Grade       Age  Teacher
+------------------------------------------
+Alfred           8        14  Thomas
+Alice            7        13  Evans
+Barbara          6        13  Smith
+Henry            8        14  Thomas
+James            6        12  Smith
+Jane             5        12  Garcia
+Janet            9        15  Jones
+Jeffrey          7        13  Evans
+John             6        12  Smith
+Joyce            5        11  Garcia
+Judy             8        14  Thomas
+Louise           6        12  Smith
+Mary             9        15  Jones
+Philip          10        16  Williams
+Robert           7        12  Evans
+Ronald          10        15  Williams
+Thomas           6        11  Smith
+William          9        15  Jones
+                                                   The Jenner System             17:30 Saturday, December 12, 2026     2
+
+  Season  Name                                                       Basin  MaxWindMPH
+--------------------------------------------------------------------------------------
+    2015  ELEVEN                                                     EP             35
+    2015  NORA                                                       EP             69
+    2014  BORIS                                                      EP             46
+    2014  MATMO                                                      WP             81
+    2013  ANAIS                                                      SI            115
+    2013  LORENZO                                                    NA             52
+    2012  HELENE                                                     NA             46
+    2011  CARLOS                                                     SI             75
+    2011  TASHA                                                      SP             46
+    2010  MAGDA                                                      SI             81
+    2009  FREDDY                                                     SI             52
+    2009  SOUDELOR                                                   WP             40
+    2008  ELNUS                                                      SI             40
+    2008  NONAME                                                     SI             46
+    2007                                                             NI             40
+    2007  KAREN                                                      NA             75
+    2006  ERNESTO                                                    NA             75
+    2005  FERNANDA                                                   EP             86
+    2005  RAYMOND                                                    SI             52
+    2004  AGATHA                                                     EP             58
+    2004  MEGI                                                       WP             75
+    2003  HAPE                                                       SI             92
+    2002  CHATAAN                                                    WP            109
+    2002  PONGSONA                                                   WP            104
+    2001  KIKO                                                       EP             75
+    2000  GLORIA                                                     SI             58
+    2000  TS17S                                                      SI             35
+    1999  KATRINA                                                    NA             40
+    1998  FRANK                                                      EP             46
+    1998  ZEB                                                        WP            127
+    1997  CARLOS                                                     EP             35
+    1997  MARIE                                                      WP             75
+    1996  FLOSSY                                                     SI             92
+    1995  BARRY                                                      NA             69
+    1995  ROXANNE                                                    NA            115
+    1994                                                             NA             35
+    1994  NADIA                                                      SI            109
+    1993  GREG                                                       EP            132
+    1992  DAVILIA                                                    SI             45
+    1992  POLLY(3)                                                   WP             63
+    1991  LINDA                                                      EP            121
+    1990  HATTIE                                                     WP             92
+    1990  WALTER                                                     SI            106
+    1989  ELSIE                                                      WP            115
+    1989  NANCY                                                      WP             81
+    1988  JOHN                                                       EP             40
+    1987  DINAH                                                      WP            115
+    1987  YALI                                                       SP             75
+    1986  LEX                                                        WP             58
+    1985  HAL                                                        WP             92
+    1985  WINONA                                                     WP             52
+    1984  EDOUARD                                                    NA             63
+    1984  ROY                                                        WP             46
+    1983  BARBARA                                                    EP            132
+    1983  PERCY                                                      WP             81
+    1982  GILMA                                                      EP            127
+    1981  DIANA                                                      SI              .
+    1981  MAX                                                        SI             98
+    1980                                                             na             35
+    1980  KARL                                                       NA             86
